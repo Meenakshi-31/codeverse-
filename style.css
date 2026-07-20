@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+html{
+    scroll-behavior:smooth;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#fff;
+
+    background:
+    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(135deg,#05070F,#081221,#0D1117,#05070F);
+
+    background-size:
+    80px 80px,
+    80px 80px,
+    400% 400%;
+
+    animation:galaxy 15s ease infinite;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:94%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 40px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(0,229,255,.2);
+
+    border-radius:18px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.35),
+    0 0 20px rgba(0,229,255,.12);
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:38px;
+    font-weight:700;
+    color:#00E5FF;
+
+    letter-spacing:1px;
+
+    text-shadow:
+    0 0 10px #00E5FF,
+    0 0 25px #00E5FF;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#00E5FF;
+    text-shadow:0 0 12px #00E5FF;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    gap:25px;
+
+    padding:0 20px;
+}
+
+.hero h1{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    font-size:92px;
+    font-weight:700;
+    line-height:1.1;
+}
+
+.hero h1 span{
+
+    color:#00E5FF;
+
+    text-shadow:
+    0 0 10px #00E5FF,
+    0 0 25px #00E5FF,
+    0 0 50px #00E5FF;
+}
+
+.hero p{
+
+    font-size:28px;
+
+    color:#cbd5e1;
+}
+
+button{
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#00E5FF;
+
+    color:#05111c;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+    0 0 18px #00E5FF;
+}
+
+button:hover{
+
+    transform:translateY(-5px) scale(1.05);
+
+    box-shadow:
+    0 0 40px #00E5FF;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes galaxy{
+
+0%{
+
+background-position:
+0 0,
+0 0,
+0% 50%;
+
+}
+
+50%{
+
+background-position:
+0 0,
+0 0,
+100% 50%;
+
+}
+
+100%{
+
+background-position:
+0 0,
+0 0,
+0% 50%;
+
+}
+
+}
+ /* ==========================
+   STARRY BACKGROUND
+========================== */
+
+.stars{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    pointer-events:none;
+
+    background-image:
+    radial-gradient(circle,#ffffff 1px,transparent 1px),
+    radial-gradient(circle,#00E5FF 1px,transparent 1px),
+    radial-gradient(circle,#ffffff 1.5px,transparent 1.5px);
+
+    background-size:
+    180px 180px,
+    250px 250px,
+    320px 320px;
+
+    background-position:
+    0 0,
+    80px 120px,
+    160px 40px;
+
+    opacity:.35;
+
+    animation:starsMove 40s linear infinite;
+
+    z-index:-1;
+}
+
+@keyframes starsMove{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-150px);
+
+}
+
+}  
+/* ==========================
+   FLOATING CHESS PIECES
+========================== */
+
+.chess-bg{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.chess-bg span{
+    position:absolute;
+    color:rgba(0,229,255,0.12);
+    font-size:70px;
+    text-shadow:0 0 15px rgba(0,229,255,0.3);
+    animation:floatChess 20s linear infinite;
+}
+
+/* Positions */
+
+.chess-bg span:nth-child(1){
+    top:10%;
+    left:8%;
+    animation-duration:18s;
+}
+
+.chess-bg span:nth-child(2){
+    top:25%;
+    right:12%;
+    animation-duration:22s;
+}
+
+.chess-bg span:nth-child(3){
+    top:55%;
+    left:18%;
+    animation-duration:20s;
+}
+
+.chess-bg span:nth-child(4){
+    top:70%;
+    right:20%;
+    animation-duration:24s;
+}
+
+.chess-bg span:nth-child(5){
+    top:40%;
+    left:75%;
+    animation-duration:19s;
+}
+
+.chess-bg span:nth-child(6){
+    top:82%;
+    left:48%;
+    animation-duration:26s;
+}
+
+@keyframes floatChess{
+    0%{
+        transform:translateY(0px) rotate(0deg);
+    }
+
+    50%{
+        transform:translateY(-25px) rotate(8deg);
+    }
+
+    100%{
+        transform:translateY(0px) rotate(0deg);
+    }
+}
+/* ==========================
+   AMBIENT GLOW
+========================== */
+
+.glow{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(100px);
+    pointer-events:none;
+    z-index:-2;
+    animation:glowMove 10s ease-in-out infinite alternate;
+}
+
+.glow1{
+    width:350px;
+    height:350px;
+
+    background:#00E5FF;
+
+    top:5%;
+    left:-100px;
+
+    opacity:.18;
+}
+
+.glow2{
+    width:450px;
+    height:450px;
+
+    background:#3B82F6;
+
+    bottom:-150px;
+    right:-120px;
+
+    opacity:.12;
+
+    animation-duration:14s;
+}
+
+@keyframes glowMove{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(50px,-40px);
+    }
+
+}
+/* Linux Commands Section */
+
+.linux-commands {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.linux-commands h2 {
+    font-size: 2.5rem;
+    color: #00e5ff;
+    margin-bottom: 40px;
+}
+
+.command-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.command-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 15px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.command-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px cyan;
+}
+
+.command-card h3 {
+    color: cyan;
+    margin-bottom: 10px;
+}
+
+.command-card p {
+    color: white;
+    line-height: 1.6;
+}
